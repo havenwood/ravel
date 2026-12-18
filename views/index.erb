@@ -1,0 +1,56 @@
+<p id="upload-fallback">If the uploader doesn’t appear, make sure JavaScript is enabled and reload the page.</p>
+
+<form id="upload-form" action="/upload" method="post" data-max-bytes="<%= @max_bytes %>"
+      data-concurrency="<%= @concurrency %>" aria-label="Upload files" inert>
+  <fieldset id="drop-zone">
+    <legend>
+      <picture>
+        <source media="(prefers-reduced-motion: no-preference)" srcset="<%= @asset_root %>/images/folder.svg#moving">
+        <img src="<%= @asset_root %>/images/folder.svg" width="200" height="144" alt="" fetchpriority="high">
+      </picture>
+      Drop files or folders here
+    </legend>
+    <p>Uploads include file&nbsp;names and folder&nbsp;paths.</p>
+    <div class="picker-actions">
+      <label>
+        <input id="file-input" type="file" multiple>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M13 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10zM13 3v7h7M9 15h6m-3-3v6"/>
+        </svg>
+        Choose files
+      </label>
+      <label>
+        <input id="folder-input" type="file" multiple>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M2 6a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z"/>
+        </svg>
+        Choose folder
+      </label>
+    </div>
+  </fieldset>
+
+  <p id="drop-error" role="alert"></p>
+  <output id="upload-status" for="file-input folder-input"></output>
+  <fieldset id="queue">
+    <legend id="queue-title" class="visually-hidden">Selected files</legend>
+    <span id="file-count" hidden>0 files</span>
+    <ol id="preview" aria-labelledby="queue-title" tabindex="0"></ol>
+    <p id="pause-hint" hidden>Select “Upload” to resume.</p>
+    <div class="upload-actions">
+      <button id="clear-btn" type="button">Clear</button>
+      <button id="upload-btn" type="submit">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 16V3m-5 5 5-5 5 5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/>
+        </svg>
+        Upload
+      </button>
+    </div>
+    <p id="clear-hint" hidden>“Clear” discards unfinished uploads and keeps completed files.</p>
+  </fieldset>
+  <p id="upload-hint" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M3 11a9 9 0 1 1 2.6 7.4M3 5v6h6"/>
+    </svg>
+    <span>To resume after an interruption, add the same files and select “Upload”.</span>
+  </p>
+</form>

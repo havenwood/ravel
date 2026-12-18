@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 144">
+  <title>Ravel upload folder</title>
+  <style>
+    #moving:target { display: inline }
+    #moving:target + use { display: none }
+  </style>
+  <defs>
+    <linearGradient id="pocket" x2=".35" y2="1">
+      <stop stop-color="#528fff"/>
+      <stop offset="1" stop-color="#214ed8"/>
+    </linearGradient>
+    <linearGradient id="paper" x2="0" y2="1">
+      <stop stop-color="#fff"/>
+      <stop offset=".55" stop-color="#f5f9ff"/>
+      <stop offset="1" stop-color="#aac8ff"/>
+    </linearGradient>
+    <radialGradient id="shade">
+      <stop stop-color="#142b85" stop-opacity=".24"/>
+      <stop offset="1" stop-color="#142b85" stop-opacity="0"/>
+    </radialGradient>
+    <g id="document" transform="rotate(7 108 58)">
+      <path fill="url(#paper)" stroke="#bad4fa" d="M73 23H131L149 41V96H66V30Q66 23 73 23Z"/>
+      <path fill="#c1dbff" d="M131 23V35Q131 41 137 41H149Z"/>
+      <path fill="none" stroke="#8cb1ee" stroke-width="4" stroke-linecap="round" d="M80 38H104M80 49H129M80 60H115"/>
+    </g>
+  </defs>
+  <ellipse fill="url(#shade)" cx="100" cy="128" rx="76" ry="10"/>
+  <path fill="#193bab" d="M31 46Q30 35 41 35H74Q80 35 85 40L92 47H157Q170 47 168 60L160 117Q159 126 147 126H53Q42 126 41 115Z"/>
+  <rect fill="#35c8b3" x="50" y="32" width="83" height="66" rx="7" transform="rotate(-12 91 65)"/>
+  <use id="moving" href="#document" display="none">
+    <animateTransform attributeName="transform" type="translate" begin=".18s" dur="1.1s"
+      values="0 0;1.5 -11;0 0" keyTimes="0;.46;1"
+      calcMode="spline" keySplines=".33 0 .25 1;.42 0 .3 1"/>
+  </use>
+  <use href="#document"/>
+  <path fill="url(#pocket)" stroke="#b9ddff" stroke-width="1.2"
+    d="M26 78Q23 66 36 66H102Q108 66 113 61L118 56Q122 52 128 52H165Q178 52 175 65L161 115Q158 127 146 127H54Q42 127 39 115Z"/>
+  <path fill="#163ba7" opacity=".32" d="M111 126L170 81L161 115Q158 126 146 126Z"/>
+  <path fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"
+    d="M100 110V80M86 94L100 80L114 94"/>
+</svg>

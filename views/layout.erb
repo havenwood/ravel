@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Drag and drop files or folders. Resume interrupted uploads, even after a reload.">
+    <title><%= @page_title %> · Upload files</title>
+    <link rel="icon" href="<%= @asset_root %>/images/folder.svg" type="image/svg+xml">
+    <link rel="modulepreload" href="<%= @asset_root %>/js/app.js">
+    <link rel="modulepreload" href="<%= @asset_root %>/js/files.js">
+    <link rel="modulepreload" href="<%= @asset_root %>/js/uploads.js">
+    <link rel="modulepreload" href="<%= @asset_root %>/js/upload-fields.js">
+    <style><%== @stylesheet %></style>
+  </head>
+  <body>
+    <main>
+      <h1><%= @page_title %></h1>
+      <%== yield %>
+    </main>
+    <script type="module" src="<%= @asset_root %>/js/app.js"></script>
+  </body>
+</html>
